@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Your AI-Powered Career Advisor</h1>
+    <p>Get personalized career guidance, college recommendations, skill development paths, and job opportunities all in one place.</p>
+    <a href="{{ url_for('signup') }}" class="btn">Get Started</a>
+</section>
+
+<section class="features">
+    <h2>Why Choose AI Career Advisor?</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Personalized Career Guidance</h3>
+            <p>Get career recommendations based on your skills, interests, and goals.</p>
+        </div>
+        <div class="feature-card">
+            <h3>College & Course Recommendations</h3>
+            <p>Find the best educational paths that match your academic profile.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Skill Development</h3>
+            <p>Discover courses from top platforms to enhance your skills.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Job Opportunities</h3>
+            <p>Get matched with relevant job opportunities based on your profile.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Career Roadmap</h3>
+            <p>Plan your career path with step-by-step guidance.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Voice Assistant</h3>
+            <p>Interact with our AI career advisor using voice commands.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

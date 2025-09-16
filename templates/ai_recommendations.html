@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<style>
+    .ai-recommendations-container {
+        padding: 20px;
+    }
+    
+    .recommendation-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .recommendation-content {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        line-height: 1.6;
+        white-space: pre-wrap;
+    }
+    
+    .profile-summary {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .profile-summary h3 {
+        margin-top: 0;
+        color: #333;
+    }
+    
+    .profile-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+    
+    .profile-item {
+        padding: 10px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .profile-item strong {
+        color: #667eea;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+    }
+    
+    .btn {
+        display: inline-block;
+        padding: 12px 25px;
+        background: #667eea;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    
+    .btn:hover {
+        background: #5a67d8;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .btn-outline {
+        background: transparent;
+        border: 2px solid #667eea;
+        color: #667eea;
+    }
+    
+    .btn-outline:hover {
+        background: #667eea;
+        color: white;
+    }
+    
+    .loading {
+        text-align: center;
+        padding: 40px;
+    }
+    
+    .loading-spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #667eea;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    @media (max-width: 768px) {
+        .profile-details {
+            grid-template-columns: 1fr;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+        }
+        
+        .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <aside class="sidebar">
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('profile') }}">Profile</a></li>
+            <li><a href="{{ url_for('chat') }}">AI Chat Advisor</a></li>
+            <li><a href="{{ url_for('recommendations') }}">Recommendations</a></li>
+            <li><a href="{{ url_for('ai_career_recommendations') }}" class="active">AI Career Suggestions</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="dashboard-card">
+            <div class="ai-recommendations-container">
+                <div class="recommendation-header">
+                    <h2>AI-Powered Career Recommendations</h2>
+                    <p>Personalized career suggestions generated based on your profile</p>
+                </div>
+                
+                <div class="profile-summary">
+                    <h3>Your Profile Summary</h3>
+                    <div class="profile-details">
+                        <div class="profile-item">
+                            <strong>Age:</strong> {{ profile.age or 'Not specified' }}
+                        </div>
+                        <div class="profile-item">
+                            <strong>Education:</strong> {{ profile.education_level or 'Not specified' }}
+                        </div>
+                        <div class="profile-item">
+                            <strong>Status:</strong> {{ profile.current_status or 'Not specified' }}
+                        </div>
+                        <div class="profile-item">
+                            <strong>Interests:</strong> {{ profile.interests or 'Not specified' }}
+                        </div>
+                        <div class="profile-item">
+                            <strong>Skills:</strong> {{ profile.skills or 'Not specified' }}
+                        </div>
+                        <div class="profile-item">
+                            <strong>Career Goals:</strong> {{ profile.career_goals or 'Not specified' }}
+                        </div>
+                    </div>
+                </div>
+                
+                {% if recommendations %}
+                    <div class="recommendation-content">
+                        {{ recommendations }}
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <a href="{{ url_for('profile') }}" class="btn btn-outline">Update Profile</a>
+                        <a href="{{ url_for('chat') }}" class="btn">Chat with AI Advisor</a>
+                        <a href="{{ url_for('recommendations') }}" class="btn">View All Recommendations</a>
+                        <button onclick="window.print()" class="btn btn-outline">Print Recommendations</button>
+                    </div>
+                {% else %}
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <p>Generating your personalized career recommendations...</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Auto-refresh if recommendations are not loaded
+    {% if not recommendations %}
+    setTimeout(function() {
+        window.location.reload();
+    }, 3000);
+    {% endif %}
+    
+    // Add syntax highlighting for career recommendations
+    document.addEventListener('DOMContentLoaded', function() {
+        const content = document.querySelector('.recommendation-content');
+        if (content) {
+            // Simple formatting enhancement
+            const text = content.innerHTML;
+            
+            // Add bold to headings
+            let formattedText = text.replace(/(\d+\.\s+[A-Za-z\s]+:)/g, '<strong>$1</strong>');
+            
+            // Add line breaks for better readability
+            formattedText = formattedText.replace(/\n/g, '<br>');
+            
+            content.innerHTML = formattedText;
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <aside class="sidebar">
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}" class="active">Dashboard</a></li>
+            <li><a href="{{ url_for('profile') }}">Profile</a></li>
+            <li><a href="{{ url_for('chat') }}">AI Chat Advisor</a></li>
+            <li><a href="{{ url_for('recommendations') }}">Recommendations</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="welcome-section">
+            <h1>Welcome, {{ current_user.username }}!</h1>
+            <p>Your AI Career Advisor is ready to help you navigate your career path.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Career Matches</h3>
+                <div class="number">5</div>
+            </div>
+            <div class="stat-card">
+                <h3>College Recommendations</h3>
+                <div class="number">3</div>
+            </div>
+            <div class="stat-card">
+                <h3>Skill Suggestions</h3>
+                <div class="number">8</div>
+            </div>
+            <div class="stat-card">
+                <h3>Job Opportunities</h3>
+                <div class="number">12</div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>Quick Actions</h2>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="{{ url_for('chat') }}" class="btn">Chat with AI Advisor</a>
+                <a href="{{ url_for('recommendations') }}" class="btn">View Recommendations</a>
+                <a href="{{ url_for('profile') }}" class="btn">Update Profile</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>Recent Activity</h2>
+            <p>You haven't taken any actions yet. Start by chatting with our AI advisor or updating your profile.</p>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,11 @@
+flask
+flask-login
+flask-sqlalchemy
+flask-migrate
+flask-cors
+openai
+gtts
+pyttsx3
+SpeechRecognition
+pyaudio
+ google-generativeai

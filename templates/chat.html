@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <aside class="sidebar">
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('profile') }}">Profile</a></li>
+            <li><a href="{{ url_for('chat') }}" class="active">AI Chat Advisor</a></li>
+            <li><a href="{{ url_for('recommendations') }}">Recommendations</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="dashboard-card">
+            <h2>AI Career Advisor</h2>
+            <p>Ask me anything about careers, education, skills, or jobs. I'm here to help!</p>
+            
+            <!-- Mobile-style chat interface -->
+            <div class="mobile-chat-container" id="mobile-chat-container">
+                <div class="robot-container">
+                    <div class="robot">
+                        <div class="robot-head">
+                            <div class="robot-face">
+                                <div class="robot-eyes">
+                                    <div class="eye"></div>
+                                    <div class="eye"></div>
+                                </div>
+                                <div class="robot-mouth"></div>
+                            </div>
+                        </div>
+                        <div class="robot-body"></div>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    {% for chat in chat_history %}
+                        <div class="message user-message">{{ chat.message }}</div>
+                        <div class="message bot-message">{{ chat.response }}</div>
+                    {% endfor %}
+                    {% if response %}
+                        <div class="message user-message">{{ request.form.get('message', '') }}</div>
+                        <div class="message bot-message">{{ response }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="typing-indicator" id="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <div class="voice-controls">
+                    <label>
+                        <input type="checkbox" id="voice-toggle" checked> Enable Voice Responses
+                    </label>
+                    <label>
+                        <input type="checkbox" id="online-mode-toggle" checked> Use Online Voice
+                    </label>
+                </div>
+                
+                <form class="chat-input" id="chat-form">
+                    <input type="text" id="chat-input" placeholder="Type your message here..." autocomplete="off">
+                    <button type="button" id="voice-button" class="voice-button">🎤</button>
+                    <button type="submit" id="send-button" class="send-button">→</button>
+                </form>
+            </div>
+            
+            <!-- Language info -->
+            <div class="language-info">
+                <p>I support multiple languages: English, Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, and Punjabi.</p>
+                <p>Just ask your question in your preferred language or specify "Answer in [language]".</p>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
